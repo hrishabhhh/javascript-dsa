@@ -46,3 +46,23 @@ SELECT e.name, e.salary
 from Employees e
 where salary > 20000
 
+-- PRINT THE SECOND HIGHEST SALARY
+
+SELECT e.name, e.salary 
+from Employees e
+WHERE salary < (SELECT(MAX(salary) FROM Employees))
+
+-- REV
+
+SELECT users.user_id, users.name, orders.order_id, orders.product
+FROM users 
+inner join orders
+on users.user_id = orders.user_id
+where users.name = "Rohan"
+
+-- REV
+
+SELECT users.name, orders.amount from users
+inner join orders 
+on users.user_id = orders.user_id
+where orders.order_id is null
